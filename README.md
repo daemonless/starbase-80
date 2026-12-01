@@ -18,8 +18,12 @@ A nice looking static homepage and app grid for your services and links, with ze
 | **Source** | [https://github.com/notclickable-jordan/starbase-80](https://github.com/notclickable-jordan/starbase-80) |
 | **Website** | [https://notclickable-jordan.github.io/starbase-80/](https://notclickable-jordan.github.io/starbase-80/) |
 
-## Prerequisites
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | Built from the latest upstream Starbase 80 source. | Most users — recommended. |
 
+## Prerequisites
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -121,14 +125,6 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
-### Fjord
-
-Install and manage **Starbase 80** on FreeBSD with [fjord](https://fjord.daemonless.io):
-
-```bash
-fjord install starbase-80
-```
-
 ### Bastille
 
 > [!WARNING]
@@ -188,11 +184,6 @@ Open `http://<server>:4173` from another machine (the server's own browser can't
 | Port | Protocol | Description |
 |------|----------|-------------|
 | `4173` | TCP | Web UI |
-
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | Built from the latest upstream Starbase 80 source. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)

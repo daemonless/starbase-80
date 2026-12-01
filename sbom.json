@@ -1,0 +1,792 @@
+{
+  "generated": "2026-12-01T23:53:05Z",
+  "image": "starbase-80",
+  "tags": {
+    "latest": {
+      "app_version": "1.6.7",
+      "arch": "amd64",
+      "generated": "2026-12-01T23:52:29Z",
+      "packages": {
+        "dotnet": [],
+        "freebsd": [
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-audit-lib",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-blocklist",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-bzip2-lib",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-certctl",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-clibs",
+            "version": "15.1p4"
+          },
+          {
+            "licenses": [
+              "CDDL-1.0"
+            ],
+            "name": "FreeBSD-ctf-lib",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD-3-Clause"
+            ],
+            "name": "FreeBSD-dhclient",
+            "version": "15.1p4"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-fetch",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-kerberos-lib",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-libarchive",
+            "version": "15.1p7"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-libbsdstat",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-libcasper",
+            "version": "15.1p4"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-libexecinfo",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-libldns",
+            "version": "15.1p7"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-libmagic",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-libucl",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-locales",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-mtree",
+            "version": "15.1p2"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-ncurses-lib",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-openssl",
+            "version": "15.1p7"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-openssl-lib",
+            "version": "15.1p7"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-pam-lib",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-pkg-bootstrap",
+            "version": "15.1p7"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-rc",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-resolvconf",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-runtime",
+            "version": "15.1p7"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-tcpd",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-ufs-lib",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-utilities",
+            "version": "15.1p4"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-xz-lib",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "CDDL-1.0"
+            ],
+            "name": "FreeBSD-zfs-lib",
+            "version": "15.1p7"
+          },
+          {
+            "licenses": [
+              "Zlib"
+            ],
+            "name": "FreeBSD-zlib",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "PD"
+            ],
+            "name": "FreeBSD-zoneinfo",
+            "version": "15.1p7"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "FreeBSD-zstd-lib",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "brotli",
+            "version": "1.2.1,1"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "c-ares",
+            "version": "1.34.8"
+          },
+          {
+            "licenses": [
+              "MPL20"
+            ],
+            "name": "ca_root_nss",
+            "version": "3.134"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "corepack",
+            "version": "0.36.0"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
+          },
+          {
+            "licenses": [
+              "BSD3CLAUSE"
+            ],
+            "name": "googletest",
+            "version": "1.16.0"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE",
+              "CC0-1.0"
+            ],
+            "name": "hdr_histogram",
+            "version": "0.11.10"
+          },
+          {
+            "licenses": [
+              "ICU"
+            ],
+            "name": "icu",
+            "version": "76.1,1"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "jq",
+            "version": "1.8.2"
+          },
+          {
+            "licenses": [
+              "MIT",
+              "APACHE20"
+            ],
+            "name": "libada",
+            "version": "3.4.4"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "libedit",
+            "version": "3.1.20260512,1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE",
+              "GPLv2"
+            ],
+            "name": "liblz4",
+            "version": "1.10.0_2,1"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "libnghttp2",
+            "version": "1.70.0"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "libnghttp3",
+            "version": "1.18.0"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "libngtcp2",
+            "version": "1.25.0"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "libuv",
+            "version": "1.52.1"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "llhttp",
+            "version": "9.4.3"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "nbytes",
+            "version": "0.1.4"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "nginx",
+            "version": "1.30.7,3"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "node24",
+            "version": "24.22.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "oniguruma",
+            "version": "6.9.10"
+          },
+          {
+            "licenses": [
+              "BSD3CLAUSE"
+            ],
+            "name": "pcre2",
+            "version": "10.49"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg",
+            "version": "2.9.2"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg-slim",
+            "version": "0.1.3"
+          },
+          {
+            "licenses": [
+              "MIT",
+              "APACHE20"
+            ],
+            "name": "simdjson",
+            "version": "5.0.5"
+          },
+          {
+            "licenses": [
+              "PD"
+            ],
+            "name": "sqlite3",
+            "version": "3.54.1,1"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "uvwasi",
+            "version": "0.0.23"
+          },
+          {
+            "licenses": [
+              "BSD3CLAUSE",
+              "GPLv2"
+            ],
+            "name": "zstd",
+            "version": "1.5.7_2"
+          }
+        ],
+        "go": [
+          {
+            "name": "github.com/go-json-experiment/json",
+            "purl": "",
+            "version": "v0.0.0-20260623181947-01eb4420fa68"
+          },
+          {
+            "name": "github.com/klauspost/cpuid/v2",
+            "purl": "",
+            "version": "v2.2.10"
+          },
+          {
+            "name": "github.com/mackerelio/go-osstat",
+            "purl": "",
+            "version": "v0.2.7"
+          },
+          {
+            "name": "github.com/microsoft/typescript-go",
+            "purl": "",
+            "version": "v0.0.0-20260708042240-2bd066d87f5b+dirty"
+          },
+          {
+            "name": "github.com/zeebo/xxh3",
+            "purl": "",
+            "version": "v1.1.0"
+          },
+          {
+            "name": "golang.org/x/sync",
+            "purl": "",
+            "version": "v0.21.0"
+          },
+          {
+            "name": "golang.org/x/sys",
+            "purl": "",
+            "version": "v0.46.0"
+          },
+          {
+            "name": "golang.org/x/term",
+            "purl": "",
+            "version": "v0.44.0"
+          },
+          {
+            "name": "golang.org/x/text",
+            "purl": "",
+            "version": "v0.38.0"
+          },
+          {
+            "name": "stdlib",
+            "purl": "",
+            "version": "v1.26.4"
+          }
+        ],
+        "java": [],
+        "node": [
+          {
+            "name": "@jridgewell/gen-mapping",
+            "purl": "",
+            "version": "0.3.13"
+          },
+          {
+            "name": "@jridgewell/remapping",
+            "purl": "",
+            "version": "2.3.5"
+          },
+          {
+            "name": "@jridgewell/resolve-uri",
+            "purl": "",
+            "version": "3.1.2"
+          },
+          {
+            "name": "@jridgewell/sourcemap-codec",
+            "purl": "",
+            "version": "1.5.5"
+          },
+          {
+            "name": "@jridgewell/trace-mapping",
+            "purl": "",
+            "version": "0.3.31"
+          },
+          {
+            "name": "@parcel/watcher",
+            "purl": "",
+            "version": "2.5.1"
+          },
+          {
+            "name": "@parcel/watcher-freebsd-x64",
+            "purl": "",
+            "version": "2.5.1"
+          },
+          {
+            "name": "@tailwindcss/cli",
+            "purl": "",
+            "version": "4.3.2"
+          },
+          {
+            "name": "@tailwindcss/node",
+            "purl": "",
+            "version": "4.3.2"
+          },
+          {
+            "name": "@tailwindcss/oxide",
+            "purl": "",
+            "version": "4.3.2"
+          },
+          {
+            "name": "@tailwindcss/oxide-freebsd-x64",
+            "purl": "",
+            "version": "4.3.2"
+          },
+          {
+            "name": "@types/node",
+            "purl": "",
+            "version": "26.1.1"
+          },
+          {
+            "name": "@typescript/typescript-freebsd-x64",
+            "purl": "",
+            "version": "7.0.2"
+          },
+          {
+            "name": "braces",
+            "purl": "",
+            "version": "3.0.3"
+          },
+          {
+            "name": "camel-case",
+            "purl": "",
+            "version": "3.0.0"
+          },
+          {
+            "name": "clean-css",
+            "purl": "",
+            "version": "4.2.4"
+          },
+          {
+            "name": "commander",
+            "purl": "",
+            "version": "2.20.3"
+          },
+          {
+            "name": "corepack",
+            "purl": "",
+            "version": "0.36.0"
+          },
+          {
+            "name": "detect-libc",
+            "purl": "",
+            "version": "1.0.3"
+          },
+          {
+            "name": "enhanced-resolve",
+            "purl": "",
+            "version": "5.21.6"
+          },
+          {
+            "name": "fill-range",
+            "purl": "",
+            "version": "7.1.1"
+          },
+          {
+            "name": "graceful-fs",
+            "purl": "",
+            "version": "4.2.11"
+          },
+          {
+            "name": "he",
+            "purl": "",
+            "version": "1.2.0"
+          },
+          {
+            "name": "html-minifier",
+            "purl": "",
+            "version": "4.0.0"
+          },
+          {
+            "name": "is-extglob",
+            "purl": "",
+            "version": "2.1.1"
+          },
+          {
+            "name": "is-glob",
+            "purl": "",
+            "version": "4.0.3"
+          },
+          {
+            "name": "is-number",
+            "purl": "",
+            "version": "7.0.0"
+          },
+          {
+            "name": "jiti",
+            "purl": "",
+            "version": "2.7.0"
+          },
+          {
+            "name": "lightningcss",
+            "purl": "",
+            "version": "1.32.0"
+          },
+          {
+            "name": "lightningcss-freebsd-x64",
+            "purl": "",
+            "version": "1.32.0"
+          },
+          {
+            "name": "lower-case",
+            "purl": "",
+            "version": "1.1.4"
+          },
+          {
+            "name": "magic-string",
+            "purl": "",
+            "version": "0.30.21"
+          },
+          {
+            "name": "micromatch",
+            "purl": "",
+            "version": "4.0.8"
+          },
+          {
+            "name": "mri",
+            "purl": "",
+            "version": "1.2.0"
+          },
+          {
+            "name": "no-case",
+            "purl": "",
+            "version": "2.3.2"
+          },
+          {
+            "name": "node-addon-api",
+            "purl": "",
+            "version": "7.1.1"
+          },
+          {
+            "name": "param-case",
+            "purl": "",
+            "version": "2.1.1"
+          },
+          {
+            "name": "picocolors",
+            "purl": "",
+            "version": "1.1.1"
+          },
+          {
+            "name": "picomatch",
+            "purl": "",
+            "version": "2.3.2"
+          },
+          {
+            "name": "prettier",
+            "purl": "",
+            "version": "3.9.5"
+          },
+          {
+            "name": "prettier-plugin-tailwindcss",
+            "purl": "",
+            "version": "0.8.1"
+          },
+          {
+            "name": "relateurl",
+            "purl": "",
+            "version": "0.2.7"
+          },
+          {
+            "name": "source-map",
+            "purl": "",
+            "version": "0.6.1"
+          },
+          {
+            "name": "source-map-js",
+            "purl": "",
+            "version": "1.2.1"
+          },
+          {
+            "name": "starbase-80",
+            "purl": "",
+            "version": "1.6.7"
+          },
+          {
+            "name": "tailwindcss",
+            "purl": "",
+            "version": "4.3.2"
+          },
+          {
+            "name": "tapable",
+            "purl": "",
+            "version": "2.3.3"
+          },
+          {
+            "name": "to-regex-range",
+            "purl": "",
+            "version": "5.0.1"
+          },
+          {
+            "name": "typescript",
+            "purl": "",
+            "version": "7.0.2"
+          },
+          {
+            "name": "uglify-js",
+            "purl": "",
+            "version": "3.17.4"
+          },
+          {
+            "name": "undici-types",
+            "purl": "",
+            "version": "8.3.0"
+          },
+          {
+            "name": "upper-case",
+            "purl": "",
+            "version": "1.1.3"
+          },
+          {
+            "name": "vscode-jsonrpc",
+            "purl": "",
+            "version": "9.0.0"
+          }
+        ],
+        "php": [],
+        "python": [],
+        "ruby": [],
+        "rust": []
+      },
+      "source": "upstream",
+      "summary": {
+        "dotnet": 0,
+        "freebsd": 62,
+        "go": 10,
+        "java": 0,
+        "node": 53,
+        "php": 0,
+        "python": 0,
+        "ruby": 0,
+        "rust": 0,
+        "total": 125
+      }
+    }
+  }
+}
