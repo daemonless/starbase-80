@@ -1,0 +1,55 @@
+name: starbase-80
+
+x-daemonless:
+  title: "Starbase 80"
+  icon: ":material-view-dashboard:"
+  category: "Utilities"
+  description: "A nice looking static homepage and app grid for your services and links, with zero client-side JavaScript and instant page loads."
+  upstream_url: "https://github.com/notclickable-jordan/starbase-80"
+  web_url: "https://notclickable-jordan.github.io/starbase-80/"
+  user: "bsd"
+  mlock: false
+  community: "Discord:https://discord.gg/Kb9tkhecZT"
+  appjail: true
+
+  docs:
+    env:
+      PUID: "User ID for the application process"
+      PGID: "Group ID for the application process"
+      TZ: "Timezone for the container"
+      TITLE: "Page title (set empty to hide)"
+      LOGO: "Logo path relative to /public (set empty to hide)"
+      THEME: "Display theme: auto, light, or dark"
+      HEADER: "Show title and logo header (true or false)"
+      HEADERLINE: "Show header bottom border line (true or false)"
+      HEADERTOP: "Align header to top instead of centered (true or false)"
+      CATEGORIES: "Category label style: normal or small"
+      NEWWINDOW: "Open service links in a new window (true or false)"
+      HOVER: "Service title hover effect: none or underline"
+      BGCOLOR: "Page background color in light mode"
+      BGCOLORDARK: "Page background color in dark mode"
+      CATEGORYBUBBLECOLORLIGHT: "Category bubble background color in light mode"
+      CATEGORYBUBBLECOLORDARK: "Category bubble background color in dark mode"
+    volumes:
+      /config: "Configuration directory (config.json, icons/, optional logo.png and favicon.ico)"
+    ports:
+      4173: "Web UI"
+
+services:
+  starbase-80:
+    image: ghcr.io/daemonless/starbase-80:latest
+    container_name: starbase-80
+    restart: unless-stopped
+
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+      - TITLE=Starbase 80
+      - THEME=auto
+
+    volumes:
+      - /path/to/containers/starbase-80:/config
+
+    ports:
+      - "4173:4173"

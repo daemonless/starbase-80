@@ -1,0 +1,110 @@
+#!/bin/sh
+# Build the static Starbase 80 site from /config and env vars, then exec nginx.
+# /init has already dropped privileges to the run user.
+set -e
+
+BUILD_DIR="/tmp/starbase-80"
+NGINX_TMP="/tmp/nginx"
+
+rm -rf "${BUILD_DIR}"
+mkdir -p "${BUILD_DIR}" "${NGINX_TMP}/body" "${NGINX_TMP}/proxy" \
+    "${NGINX_TMP}/fastcgi" "${NGINX_TMP}/uwsgi" "${NGINX_TMP}/scgi"
+
+# Copy pristine templates into the writable build dir and link node_modules.
+cp -R /app/src /app/public /app/index.html /app/tsconfig.json \
+    /app/tailwind.config.mjs /app/package.json "${BUILD_DIR}/"
+ln -s /app/node_modules "${BUILD_DIR}/node_modules"
+
+# Overlay user config and custom assets from /config.
+if [ -f /config/config.json ]; then
+    cp /config/config.json "${BUILD_DIR}/src/config/config.json"
+fi
+if [ -d /config/icons ]; then
+    rm -rf "${BUILD_DIR}/public/icons"
+    ln -s /config/icons "${BUILD_DIR}/public/icons"
+fi
+if [ -f /config/logo.png ]; then
+    cp /config/logo.png "${BUILD_DIR}/public/logo.png"
+fi
+if [ -f /config/favicon.ico ]; then
+    cp /config/favicon.ico "${BUILD_DIR}/public/favicon.ico"
+fi
+
+# Escape values for sed s/// replacement text.
+escape_sed_replacement() {
+    printf '%s' "$1" | sed -e 's/[\&/]/\\&/g'
+}
+
+# Translate legacy Tailwind v3 theme(colors.x.y) values to v4 var(--color-x-y).
+translate_color() {
+    printf '%s' "$1" | sed -E \
+        -e 's/theme\(colors\.([a-zA-Z]+)\.([0-9]+)\)/var(--color-\1-\2)/g' \
+        -e 's/theme\(colors\.([a-zA-Z]+)\)/var(--color-\1)/g'
+}
+
+TITLE_ESC=$(escape_sed_replacement "${TITLE-My Website}")
+LOGO_ESC=$(escape_sed_replacement "${LOGO-/logo.png}")
+HEADER_VAL="${HEADER:-true}"
+HEADERLINE_VAL="${HEADERLINE:-true}"
+HEADERTOP_VAL="${HEADERTOP:-false}"
+CATEGORIES_VAL="${CATEGORIES:-normal}"
+NEWWINDOW_VAL="${NEWWINDOW:-true}"
+THEME_VAL="${THEME:-auto}"
+HOVER_VAL="${HOVER:-none}"
+
+BGCOLOR_ESC=$(escape_sed_replacement "$(translate_color "${BGCOLOR:-theme(colors.slate.50)}")")
+BGCOLORDARK_ESC=$(escape_sed_replacement "$(translate_color "${BGCOLORDARK:-theme(colors.gray.950)}")")
+CATEGORYBUBBLECOLORLIGHT_ESC=$(escape_sed_replacement "$(translate_color "${CATEGORYBUBBLECOLORLIGHT:-theme(colors.white)}")")
+CATEGORYBUBBLECOLORDARK_ESC=$(escape_sed_replacement "$(translate_color "${CATEGORYBUBBLECOLORDARK:-theme(colors.black)}")")
+
+# HTML replacements (BSD sed requires an empty backup suffix after -i).
+sed -i '' -e 's/My Website/'"${TITLE_ESC}"'/g' "${BUILD_DIR}/index.html"
+sed -i '' -e 's/\/logo\.png/'"${LOGO_ESC}"'/g' "${BUILD_DIR}/index.html"
+
+# TypeScript replacements.
+sed -i '' -e 's/PAGETITLE = "My Website"/PAGETITLE = "'"${TITLE_ESC}"'"/g' "${BUILD_DIR}/src/variables.ts"
+sed -i '' -e 's/PAGEICON = "\/logo\.png"/PAGEICON = "'"${LOGO_ESC}"'"/g' "${BUILD_DIR}/src/variables.ts"
+sed -i '' -e 's/SHOWHEADER = true/SHOWHEADER = '"${HEADER_VAL}"'/g' "${BUILD_DIR}/src/variables.ts"
+sed -i '' -e 's/SHOWHEADERLINE = true/SHOWHEADERLINE = '"${HEADERLINE_VAL}"'/g' "${BUILD_DIR}/src/variables.ts"
+sed -i '' -e 's/SHOWHEADERTOP = false/SHOWHEADERTOP = '"${HEADERTOP_VAL}"'/g' "${BUILD_DIR}/src/variables.ts"
+sed -i '' -e 's/CATEGORIES = "normal"/CATEGORIES = "'"${CATEGORIES_VAL}"'"/g' "${BUILD_DIR}/src/variables.ts"
+sed -i '' -e 's/NEWWINDOW = true/NEWWINDOW = '"${NEWWINDOW_VAL}"'/g' "${BUILD_DIR}/src/variables.ts"
+sed -i '' -e 's/THEME = "auto"/THEME = "'"${THEME_VAL}"'"/g' "${BUILD_DIR}/src/variables.ts"
+
+# CSS replacements.
+sed -i '' -e 's/background-color: var(--color-slate-50)/background-color: '"${BGCOLOR_ESC}"'/g' "${BUILD_DIR}/src/tailwind.css"
+sed -i '' -e 's/background-color: var(--color-gray-950)/background-color: '"${BGCOLORDARK_ESC}"'/g' "${BUILD_DIR}/src/tailwind.css"
+sed -i '' -e 's/background-color: var(--color-white); \/\* category light \*\//background-color: '"${CATEGORYBUBBLECOLORLIGHT_ESC}"';/g' "${BUILD_DIR}/src/tailwind.css"
+sed -i '' -e 's/background-color: var(--color-black); \/\* category dark \*\//background-color: '"${CATEGORYBUBBLECOLORDARK_ESC}"';/g' "${BUILD_DIR}/src/tailwind.css"
+
+# Light/dark theme override.
+if [ "${THEME_VAL}" = "dark" ]; then
+    sed -i '' -e 's/darkMode: "media"/darkMode: "selector"/g' "${BUILD_DIR}/tailwind.config.mjs"
+    sed -i '' -e 's/<html class="auto"/<html class="dark"/' "${BUILD_DIR}/index.html"
+elif [ "${THEME_VAL}" = "light" ]; then
+    sed -i '' -e 's/darkMode: "media"/darkMode: "selector"/g' "${BUILD_DIR}/tailwind.config.mjs"
+    sed -i '' -e 's/<html class="auto"/<html class="light"/' "${BUILD_DIR}/index.html"
+fi
+
+# Hover effect.
+if [ "${HOVER_VAL}" = "underline" ]; then
+    sed -i '' -e 's/@apply no-underline;/@apply underline;/g' "${BUILD_DIR}/src/tailwind.css"
+fi
+
+# Validate config JSON before compiling.
+if ! /usr/local/bin/node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "${BUILD_DIR}/src/config/config.json" 2>/tmp/config-error; then
+    echo "ERROR: /config/config.json is not valid JSON:" >&2
+    sed 's/^/  /' /tmp/config-error >&2
+    exit 1
+fi
+
+echo "Building Starbase 80..."
+cd "${BUILD_DIR}"
+./node_modules/.bin/tsc
+/usr/local/bin/node ./dist/index.js
+/usr/local/bin/node ./node_modules/.bin/html-minifier --remove-comments --collapse-whitespace --input-dir ./public --output-dir ./public --file-ext html
+/usr/local/bin/node ./node_modules/.bin/tailwindcss -i ./src/tailwind.css -o ./public/main.css --minify
+/usr/local/bin/node ./dist/css-cache-break.js
+
+echo "Starbase 80 ready on port 4173"
+exec /usr/local/sbin/nginx -e /dev/stderr -c /usr/local/etc/nginx/starbase-80.conf -g "daemon off;"
