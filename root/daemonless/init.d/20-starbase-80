@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs as root before starbase-80 starts; a failure stops the container.
+set -e
+
+mkdir -p /config/icons
+
+# Seed default config.json on first run so the dashboard renders immediately.
+if [ ! -f /config/config.json ]; then
+    cp /app/src/config/config.json /config/config.json
+fi
+
+chown -R bsd:bsd /config

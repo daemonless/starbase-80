@@ -1,0 +1,20 @@
+# dbuild configuration file
+# Place in .daemonless/config.yaml or .dbuild.yaml (higher priority)
+#
+# Full reference: https://github.com/daemonless/dbuild
+
+icon: ':material-view-dashboard:'
+
+build:
+  architectures: [amd64]
+  variants:
+    - tag: latest
+      containerfile: Containerfile
+      default: true
+      tag_desc: "Built from the latest upstream Starbase 80 source."
+
+cit:
+  mode: screenshot
+  port: 4173
+  health: /
+  ready: "Starbase 80 ready"
