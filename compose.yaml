@@ -3,7 +3,7 @@ name: starbase-80
 x-daemonless:
   title: "Starbase 80"
   icon: ":material-view-dashboard:"
-  category: "Utilities"
+  category: "Productivity & Docs"
   description: "A nice looking static homepage and app grid for your services and links, with zero client-side JavaScript and instant page loads."
   upstream_url: "https://github.com/notclickable-jordan/starbase-80"
   web_url: "https://notclickable-jordan.github.io/starbase-80/"
